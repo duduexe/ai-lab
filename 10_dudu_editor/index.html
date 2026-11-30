@@ -5,76 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Dudu Editor | Dudu.exe</title>
 <meta name="description" content="A free video editor for reels, TikToks and Shorts that runs on your Mac, with Claude doing the editing for you. Download the editor and the guides." />
+<!-- 2026-11-30: new structure on Camille's word (what it is, what you need, install with Claude, downloads and links, copyright), full width, English prompt only. -->
 <style>
   @font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url('Poppins-Bold.ttf') format('truetype'); }
   @font-face { font-family: 'Poppins'; font-weight: 800; font-display: swap; src: url('Poppins-ExtraBold.ttf') format('truetype'); }
   :root { --ink: #452785; --mist: #F3EDFF; --light: #E6D5FA; --orange: #EF9C54; --white: #FFFFFF; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--mist); }
-  body { color: var(--ink); font-family: 'Poppins', system-ui, sans-serif; font-weight: 700; line-height: 1.55; min-height: 100vh; display: flex; justify-content: center; }
-  .wrap { width: 100%; max-width: 640px; padding: 40px 16px 56px; }
-  .logo { width: 140px; height: auto; display: block; margin-bottom: 40px; }
-  h1 { font-weight: 800; font-size: clamp(30px, 7vw, 44px); line-height: 1.1; margin: 0 0 16px; }
-  h2 { font-weight: 800; font-size: 18px; margin: 32px 0 0; }
-  .what { font-size: 17px; margin: 0 0 16px; }
-  .btns { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
-  .btns.first { margin-top: 32px; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .btn { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 16px; padding: 16px 18px; border: 2px solid var(--ink); border-radius: 14px; background: var(--white); color: var(--ink); }
+  body { color: var(--ink); font-family: 'Poppins', system-ui, sans-serif; font-weight: 700; line-height: 1.55; min-height: 100vh; }
+  .wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: clamp(24px, 4vw, 56px) clamp(16px, 5vw, 80px) 40px; }
+  .logo { width: clamp(110px, 12vw, 150px); height: auto; display: block; margin-bottom: clamp(24px, 4vw, 48px); }
+  h1 { font-weight: 800; font-size: clamp(30px, 5vw, 64px); line-height: 1.08; margin: 0 0 20px; max-width: 18ch; }
+  h2 { font-weight: 800; font-size: clamp(20px, 2vw, 26px); line-height: 1.2; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 3px solid var(--orange); }
+  .num { color: var(--orange); margin-right: 6px; }
+  .what { font-size: clamp(16px, 1.4vw, 20px); margin: 0 0 14px; max-width: 70ch; }
+  section { margin-top: clamp(32px, 4vw, 56px); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .grid2 section { margin-top: 0; }
+  .row { margin-top: clamp(32px, 4vw, 56px); }
+  ul.dots { list-style: none; padding: 0; margin: 0; font-size: clamp(15px, 1.2vw, 17px); }
+  ul.dots li { position: relative; padding-left: 26px; margin-bottom: 12px; }
+  ul.dots li::before { content: ''; position: absolute; left: 2px; top: .55em; width: 11px; height: 11px; border-radius: 50%; background: var(--orange); }
+  b { font-weight: 800; }
+  .hint { font-size: clamp(15px, 1.2vw, 17px); margin: 0 0 14px; }
+  .prompt { position: relative; background: #2A1752; color: #F3EDFF; border: 2px solid var(--ink); border-radius: 14px; padding: 18px 18px 60px; }
+  .prompt .pl { display: block; font-family: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .prompt .pt { display: block; font-family: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace; font-weight: 500; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.6; word-break: break-word; }
+  .prompt .pt::before { content: '> '; color: var(--orange); }
+  .copy { position: absolute; right: 12px; bottom: 12px; font: inherit; font-weight: 800; font-size: 14px; color: var(--ink); background: var(--light); border: 2px solid var(--ink); border-radius: 10px; padding: 4px 16px; cursor: pointer; }
+  .copy:hover, .copy:focus-visible { background: var(--orange); outline: none; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .btn { display: flex; flex-direction: column; justify-content: center; text-align: center; text-decoration: none; font-weight: 800; font-size: 17px; line-height: 1.3; padding: 20px 16px; min-height: 104px; border: 2px solid var(--ink); border-radius: 14px; background: var(--white); color: var(--ink); }
   .btn.main { background: var(--orange); }
   .btn:hover, .btn:focus-visible { background: var(--light); outline: none; }
-  .btn.main:hover, .btn.main:focus-visible { background: var(--light); }
-  .btn small { display: block; font-weight: 700; font-size: 13px; opacity: .8; }
-  .follow { margin: 32px 0 0; font-size: 16px; font-weight: 800; }
-  footer { margin-top: 20px; font-size: 13px; }
+  .btn small { display: block; margin-top: 4px; font-weight: 700; font-size: 13px; opacity: .8; }
+  footer { margin-top: clamp(40px, 5vw, 64px); padding-top: 20px; border-top: 2px solid var(--light); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer p { margin: 0; }
   a { color: var(--ink); text-decoration-color: var(--orange); text-underline-offset: 3px; }
-  .hint { font-size: 15px; margin: 8px 0 0; }
-  .prompt { position: relative; margin-top: 12px; background: var(--white); border: 2px dashed var(--ink); border-radius: 14px; padding: 14px 16px 52px; font-size: 15px; }
-  .prompt .pl { display: block; font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
-  .prompt .pt { display: block; word-break: break-word; }
-  .copy { position: absolute; right: 12px; bottom: 10px; font: inherit; font-weight: 800; font-size: 14px; color: var(--ink); background: var(--light); border: 2px solid var(--ink); border-radius: 10px; padding: 4px 14px; cursor: pointer; }
-  .copy:hover, .copy:focus-visible { background: var(--orange); outline: none; }
-  @media (max-width: 420px) { .pair { grid-template-columns: 1fr; } }
+  @media (max-width: 1000px) { .cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } .grid2 { gap: 32px; } }
+  @media (max-width: 420px) { .cards { grid-template-columns: 1fr; } .btn { min-height: 0; } }
 </style>
 </head>
 <body>
 <main class="wrap">
   <img class="logo" src="logo.png" alt="Dudu.exe" />
+
+  <!-- 1. What the tool is for -->
   <h1>Dudu Editor: edit your reels with Claude</h1>
-  <p class="what">A free video editor for reels, TikToks and Shorts that runs on your own Mac. Describe your video, Claude writes the storyboard and builds the montage on a real timeline, then you change anything by hand or by asking. Over 350 animations and effects inside, and it learns your style as you go.</p>
-  <p class="what">You need a Mac and a Claude plan with Claude Code (Pro or higher). No API key, nothing else to pay. The editor speaks English and French.</p>
+  <p class="what">A free video editor for reels, TikToks and Shorts that runs on your own Mac. Describe your video, Claude writes the storyboard and builds the montage on a real timeline, then you change anything by hand or by asking. Over 350 animations and effects inside, and it learns your style as you go. The editor speaks English and French.</p>
 
-  <div class="btns first">
-    <a class="btn main" href="https://github.com/duduexe/dudu-editor/archive/refs/heads/main.zip">Download the editor <small>ZIP from GitHub, about 26 MB</small></a>
-    <a class="btn" href="https://github.com/duduexe/dudu-editor">See the editor on GitHub <small>github.com/duduexe/dudu-editor</small></a>
+  <div class="grid2 row">
+    <!-- 2. What you need (same list as the setup guide) -->
+    <section>
+      <h2><span class="num">1</span>What you need</h2>
+      <ul class="dots">
+        <li>A <b>Mac</b>.</li>
+        <li>A <b>Claude plan that includes Claude Code</b>: Pro, Max, Team or Enterprise. The free plan does not.</li>
+        <li>Either the <b>Claude desktop app</b> (claude.com/download), signed in, or <b>Claude Code in the Terminal</b>. The desktop app is the easy one: you do not need to know the Terminal.</li>
+        <li>About <b>2 GB of free space</b>, plus about 1 GB if you add speech-to-text.</li>
+        <li><b>Internet during setup.</b> Plan 15 to 30 minutes. A brand new Mac takes longer, because Apple's tools alone need 5 to 15 minutes.</li>
+      </ul>
+    </section>
+
+    <!-- 3. Installation shortcut -->
+    <section>
+      <h2><span class="num">2</span>Install it with Claude</h2>
+      <p class="hint">In the Claude desktop app, open <b>Code</b>, choose your home folder and paste this. Claude downloads the editor and asks you before each install.</p>
+      <div class="prompt"><span class="pl">Prompt</span><span class="pt" id="p-en">Download Dudu Editor from https://github.com/duduexe/dudu-editor into my home folder, then set it up by following its SETUP.md. Ask me before you install anything.</span><button type="button" class="copy" data-for="p-en">Copy</button></div>
+    </section>
   </div>
 
-  <h2>Or let Claude set it up</h2>
-  <p class="hint">In the Claude desktop app, open <b>Code</b>, choose your home folder and paste one of these. Claude downloads the editor and asks you before each install.</p>
-  <div class="prompt"><span class="pl">English</span><span class="pt" id="p-en">Download Dudu Editor from https://github.com/duduexe/dudu-editor into my home folder, then set it up by following its SETUP.md. Ask me before you install anything.</span><button type="button" class="copy" data-for="p-en">Copy</button></div>
-  <div class="prompt"><span class="pl">Français</span><span class="pt" id="p-fr" lang="fr">Télécharge Dudu Editor depuis https://github.com/duduexe/dudu-editor dans mon dossier personnel, puis installe-le en suivant son fichier SETUP.md. Demande-moi avant d'installer quoi que ce soit. Parle-moi en français.</span><button type="button" class="copy" data-for="p-fr">Copier</button></div>
+  <!-- 4. Downloads and links -->
+  <section>
+    <h2><span class="num">3</span>Downloads and links</h2>
+    <div class="cards">
+      <a class="btn" href="setup_guide_en.pdf" download>Installation guide <small>PDF, step by step</small></a>
+      <a class="btn" href="usage_guide_en.pdf" download>User guide <small>PDF, make your first video</small></a>
+      <a class="btn main" href="https://github.com/duduexe/dudu-editor/archive/refs/heads/main.zip">Download the editor <small>ZIP from GitHub, about 26 MB</small></a>
+      <a class="btn" href="https://github.com/duduexe/dudu-editor">See the project on GitHub <small>github.com/duduexe/dudu-editor</small></a>
+    </div>
+  </section>
 
-  <!-- French guides off until the French PDFs are ready (2026-11-26). To put them back: class="btns pair" on both blocks, the English button text back to "English", and the Français links below. -->
-  <h2>Setup guide: get it running in 15 to 30 minutes</h2>
-  <div class="btns pair">
-    <a class="btn" href="setup_guide_en.pdf" download>English <small>PDF</small></a>
-    <!-- FR_SETUP <a class="btn" href="setup_guide_fr.pdf" download>Français <small>PDF</small></a> -->
-  </div>
-
-  <h2>How-to guide: make your first video</h2>
-  <div class="btns pair">
-    <a class="btn" href="usage_guide_en.pdf" download>English <small>PDF</small></a>
-    <!-- FR_USAGE <a class="btn" href="usage_guide_fr.pdf" download>Français <small>PDF</small></a> -->
-  </div>
-
-  <p class="follow">Follow for more AI tools and tips on <a href="https://www.instagram.com/dudu.experiments/">@dudu.experiments</a></p>
-  <footer>&copy; 2026 Dudu.exe &middot; Free to use with credit, not for resale (<a href="https://github.com/duduexe/dudu-editor/blob/main/LICENSE.md">licence</a>) &middot; <a href="https://github.com/duduexe/ai-lab">More free projects</a></footer>
+  <!-- 5. Copyright -->
+  <footer>
+    <p>&copy; 2026 Dudu.exe &middot; Free to use with credit, not for resale (<a href="https://github.com/duduexe/dudu-editor/blob/main/LICENSE.md">licence</a>) &middot; <a href="https://github.com/duduexe/ai-lab">More free projects</a></p>
+    <p>Follow for more AI tools on <a href="https://www.instagram.com/dudu.experiments/">@dudu.experiments</a></p>
+  </footer>
 </main>
 <script>
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
       var t = document.getElementById(b.dataset.for).textContent, old = b.textContent;
-      var done = function () { b.textContent = old === 'Copier' ? 'Copié' : 'Copied'; setTimeout(function () { b.textContent = old; }, 1500); };
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = old; }, 1500); };
       if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done();
     });
   });
