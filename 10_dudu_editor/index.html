@@ -23,12 +23,31 @@
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
   .grid2 section { margin-top: 0; }
   .row { margin-top: clamp(32px, 4vw, 56px); }
-  ul.dots { list-style: none; padding: 0; margin: 0; font-size: clamp(15px, 1.2vw, 17px); }
-  ul.dots li { position: relative; padding-left: 26px; margin-bottom: 12px; }
-  ul.dots li::before { content: ''; position: absolute; left: 2px; top: .55em; width: 11px; height: 11px; border-radius: 50%; background: var(--orange); }
+  ul.ticks { list-style: none; padding: 0; margin: 0; font-size: clamp(15px, 1.2vw, 17px); }
+  ul.ticks li { margin-bottom: 12px; }
+  ul.ticks label { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
+  ul.ticks input { appearance: none; -webkit-appearance: none; flex: none; width: 24px; height: 24px; margin: 1px 0 0; border: 2.5px solid var(--ink); border-radius: 7px; background: var(--white); cursor: pointer; display: grid; place-items: center; }
+  ul.ticks input::after { content: ''; width: 6px; height: 11px; border: solid var(--white); border-width: 0 3px 3px 0; transform: translateY(-1px) rotate(45deg); opacity: 0; }
+  ul.ticks input:checked { background: var(--orange); }
+  ul.ticks input:checked::after { opacity: 1; border-color: var(--ink); }
+  ul.ticks input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .ticknote { font-size: 13px; margin: 4px 0 0; opacity: .8; }
+  .routes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 14px; }
+  .route { background: var(--white); border: 2px solid var(--ink); border-radius: 14px; padding: 14px; font-size: 15px; }
+  .route .tag { display: inline-block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: var(--orange); border-radius: 6px; padding: 1px 8px; margin-bottom: 6px; }
+  .route .tag.plain { background: var(--light); }
+  .route h3 { font-weight: 800; font-size: 17px; margin: 0 0 6px; line-height: 1.25; }
+  .route ol { margin: 0; padding-left: 20px; }
+  .route li { margin-bottom: 4px; }
+  .route code { font-family: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace; background: var(--mist); border-radius: 5px; padding: 0 5px; }
+  .shot { margin: 10px 0 0; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--white); }
+  .shot .pic { position: relative; display: block; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot .ring { position: absolute; left: 58.6%; top: 18%; width: 11.6%; height: 33%; border: 3px solid var(--orange); border-radius: 12px; box-shadow: 0 0 0 3px rgba(239,156,84,.35); }
+  .shot figcaption { font-size: 12px; padding: 4px 8px; border-top: 2px solid var(--light); }
   b { font-weight: 800; }
   .hint { font-size: clamp(15px, 1.2vw, 17px); margin: 0 0 14px; }
-  .prompt { position: relative; background: #2A1752; color: #F3EDFF; border: 2px solid var(--ink); border-radius: 14px; padding: 18px 18px 60px; }
+  .prompt { position: relative; background: var(--ink); color: var(--mist); border: 2px solid var(--ink); border-radius: 14px; padding: 18px 18px 60px; }
   .prompt .pl { display: block; font-family: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
   .prompt .pt { display: block; font-family: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace; font-weight: 500; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.6; word-break: break-word; }
   .prompt .pt::before { content: '> '; color: var(--orange); }
@@ -43,6 +62,7 @@
   footer p { margin: 0; }
   a { color: var(--ink); text-decoration-color: var(--orange); text-underline-offset: 3px; }
   @media (max-width: 1000px) { .cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 1200px) and (min-width: 761px), (max-width: 480px) { .routes { grid-template-columns: 1fr; } }
   @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } .grid2 { gap: 32px; } }
   @media (max-width: 420px) { .cards { grid-template-columns: 1fr; } .btn { min-height: 0; } }
 </style>
@@ -59,19 +79,41 @@
     <!-- 2. What you need (same list as the setup guide) -->
     <section>
       <h2><span class="num">1</span>What you need</h2>
-      <ul class="dots">
-        <li>A <b>Mac</b>.</li>
-        <li>A <b>Claude plan that includes Claude Code</b>: Pro, Max, Team or Enterprise. The free plan does not.</li>
-        <li>Either the <b>Claude desktop app</b> (claude.com/download), signed in, or <b>Claude Code in the Terminal</b>. The desktop app is the easy one: you do not need to know the Terminal.</li>
-        <li>About <b>2 GB of free space</b>, plus about 1 GB if you add speech-to-text.</li>
-        <li><b>Internet during setup.</b> Plan 15 to 30 minutes. A brand new Mac takes longer, because Apple's tools alone need 5 to 15 minutes.</li>
+      <ul class="ticks">
+        <li><label><input type="checkbox" /><span>A <b>Mac</b>.</span></label></li>
+        <li><label><input type="checkbox" /><span>A <b>Claude plan that includes Claude Code</b>: Pro, Max, Team or Enterprise. The free plan does not.</span></label></li>
+        <li><label><input type="checkbox" /><span>Either the <b>Claude desktop app</b> (claude.com/download), signed in, or <b>Claude Code in the Terminal</b>. The desktop app is the easy one: you do not need to know the Terminal.</span></label></li>
+        <li><label><input type="checkbox" /><span>About <b>2 GB of free space</b>, plus about 1 GB if you add speech-to-text.</span></label></li>
+        <li><label><input type="checkbox" /><span><b>Internet during setup.</b> Plan 15 to 30 minutes. A brand new Mac takes longer, because Apple's tools alone need 5 to 15 minutes.</span></label></li>
       </ul>
+      <p class="ticknote">Tick what you have. All five ticked? You are ready.</p>
     </section>
 
     <!-- 3. Installation shortcut -->
     <section>
       <h2><span class="num">2</span>Install it with Claude</h2>
-      <p class="hint">In the Claude desktop app, open <b>Code</b>, choose your home folder and paste this. Claude downloads the editor and asks you before each install.</p>
+      <p class="hint">Use one of the two. Claude downloads the editor and asks you before each install.</p>
+      <div class="routes">
+        <div class="route">
+          <span class="tag">Easiest</span>
+          <h3>Claude desktop app</h3>
+          <ol>
+            <li>Open the Claude app and click the <b>&lt;/&gt;</b> button at the top left (Code).</li>
+            <li>Click <b>New</b>, choose your home folder.</li>
+            <li>Paste the prompt below and press Enter.</li>
+          </ol>
+          <figure class="shot"><span class="pic"><img src="claude_app_code_button.png" alt="Top left of the Claude desktop app: the code button next to the chat button" width="810" height="232" loading="lazy" /><span class="ring" aria-hidden="true"></span></span><figcaption>The Code button, top left of the Claude app</figcaption></figure>
+        </div>
+        <div class="route">
+          <span class="tag plain">If you use the Terminal</span>
+          <h3>Claude Code in the Terminal</h3>
+          <ol>
+            <li>Open the <b>Terminal</b> app.</li>
+            <li>Type <code>claude</code> and press Enter (it starts in your home folder).</li>
+            <li>Paste the prompt below and press Enter.</li>
+          </ol>
+        </div>
+      </div>
       <div class="prompt"><span class="pl">Prompt</span><span class="pt" id="p-en">Download Dudu Editor from https://github.com/duduexe/dudu-editor into my home folder, then set it up by following its SETUP.md. Ask me before you install anything.</span><button type="button" class="copy" data-for="p-en">Copy</button></div>
     </section>
   </div>
